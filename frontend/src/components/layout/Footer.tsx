@@ -14,7 +14,7 @@ export default function Footer() {
             <Link to="/events" className="hover:text-white transition-colors">Browse Events</Link>
             <Link to="/register" className="hover:text-white transition-colors">Create Account</Link>
           </div>
-          <p className="text-sm">© 2026 EventHub CMPE202 Semester Project.</p>
+          <p className="text-sm">© 2026 EventHub. CMPE202 Semester Project.</p>
         </div>
       </div>
     </footer>
