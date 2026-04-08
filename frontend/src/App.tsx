@@ -12,6 +12,7 @@ import AttendeeDashboard from './pages/AttendeeDashboard';
 import OrganizerDashboard from './pages/OrganizerDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import Profile from './pages/Profile';
+import TicketPurchase from './pages/TicketPurchase';
 
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
   const { user, loading } = useAuth();
@@ -28,6 +29,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="events" element={<Events />} />
         <Route path="events/:id" element={<EventDetail />} />
+        <Route path="events/:id/purchase" element={<TicketPurchase />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
         <Route

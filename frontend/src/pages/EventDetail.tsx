@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Calendar, MapPin, Users, Tag, Download, Edit, CreditCard, X } from 'lucide-react';
+import { Calendar, MapPin, Users, Tag, Download, Edit, CreditCard } from 'lucide-react';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import { Event, Ticket } from '../types';
@@ -17,8 +17,6 @@ export default function EventDetail() {
   const [myTicket, setMyTicket] = useState<Ticket | null>(null);
   const [loading, setLoading] = useState(true);
   const [registering, setRegistering] = useState(false);
-  const [showPayment, setShowPayment] = useState(false);
-  const [mockCard, setMockCard] = useState('4111 1111 1111 1111');
 
   useEffect(() => {
     if (!id) return;
@@ -33,17 +31,16 @@ export default function EventDetail() {
 
   const handleRegister = async () => {
     if (!user) { navigate('/login'); return; }
-    if (!event?.isFree) { setShowPayment(true); return; }
+    if (!event?.isFree) { navigate(`/events/${event.id}/purchase`); return; }
     await doRegister();
   };
 
-  const doRegister = async (cardNumber?: string) => {
+  const doRegister = async () => {
     if (!event) return;
     setRegistering(true);
     try {
-      const ticket = await ticketsApi.register(event.id, cardNumber);
+      const ticket = await ticketsApi.register(event.id);
       setMyTicket(ticket);
-      setShowPayment(false);
       toast.success('Successfully registered!');
       setEvent((e) => e ? { ...e, spotsLeft: (e.spotsLeft ?? e.capacity) - 1 } : e);
     } catch (err: any) {
@@ -227,53 +224,6 @@ export default function EventDetail() {
           </div>
         </div>
       </div>
-
-      {/* Mock payment modal */}
-      {showPayment && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold">Complete Payment</h3>
-              <button onClick={() => setShowPayment(false)}><X size={20} /></button>
-            </div>
-            <div className="bg-pink-50 rounded-lg p-3 mb-4 text-sm text-pink-700">
-              This is a mock payment for demo purposes.
-            </div>
-            <div className="space-y-3 mb-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Card Number</label>
-                <input
-                  value={mockCard}
-                  onChange={(e) => setMockCard(e.target.value)}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Expiry</label>
-                  <input defaultValue="12/28" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" readOnly />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">CVV</label>
-                  <input defaultValue="123" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" readOnly />
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between mb-4 p-3 bg-gray-50 rounded-lg">
-              <span className="font-medium">Total</span>
-              <span className="font-bold text-pink-600">${event.ticketPrice}</span>
-            </div>
-            <button
-              onClick={() => doRegister(mockCard)}
-              disabled={registering}
-              className="w-full bg-pink-600 text-white py-3 rounded-xl font-semibold hover:bg-pink-700 transition-colors flex items-center justify-center gap-2"
-            >
-              <CreditCard size={18} />
-              {registering ? 'Processing...' : 'Pay & Register'}
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
