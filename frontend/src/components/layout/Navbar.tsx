@@ -38,6 +38,11 @@ export default function Navbar() {
               Browse Events
             </Link>
             {user && (
+              <Link to="/calendar" className="text-gray-600 hover:text-pink-600 transition-colors">
+                My Calendar
+              </Link>
+            )}
+            {user && (
               <>
                 <Link to={dashboardLink()} className="text-gray-600 hover:text-pink-600 transition-colors">
                   Dashboard
@@ -106,6 +111,7 @@ export default function Navbar() {
           <Link to="/events" className="block py-2 text-gray-600" onClick={() => setMenuOpen(false)}>Browse Events</Link>
           {user ? (
             <>
+              <Link to="/calendar" className="block py-2 text-gray-600" onClick={() => setMenuOpen(false)}>My Calendar</Link>
               <Link to={dashboardLink()} className="block py-2 text-gray-600" onClick={() => setMenuOpen(false)}>Dashboard</Link>
               {(user.role === 'organizer' || user.role === 'admin') && (
                 <Link to="/events/create" className="block py-2 text-pink-600 font-medium" onClick={() => setMenuOpen(false)}>Create Event</Link>
