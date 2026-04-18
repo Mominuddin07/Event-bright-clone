@@ -32,9 +32,9 @@ export default function EventFilters({ categories, onFilter }: FiltersProps) {
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-      <div className="flex flex-wrap gap-3 items-end">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 items-end">
         {/* Search */}
-        <div className="flex-1 min-w-48">
+        <div className="lg:col-span-2">
           <label className="block text-xs font-medium text-gray-500 mb-1">Search</label>
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -49,7 +49,7 @@ export default function EventFilters({ categories, onFilter }: FiltersProps) {
         </div>
 
         {/* Category */}
-        <div className="min-w-36">
+        <div>
           <label className="block text-xs font-medium text-gray-500 mb-1">Category</label>
           <select
             value={categoryId}
@@ -64,7 +64,7 @@ export default function EventFilters({ categories, onFilter }: FiltersProps) {
         </div>
 
         {/* Price */}
-        <div className="min-w-32">
+        <div>
           <label className="block text-xs font-medium text-gray-500 mb-1">Price</label>
           <select
             value={isFree}
@@ -78,7 +78,7 @@ export default function EventFilters({ categories, onFilter }: FiltersProps) {
         </div>
 
         {/* Date */}
-        <div className="min-w-36">
+        <div>
           <label className="block text-xs font-medium text-gray-500 mb-1">From Date</label>
           <input
             type="date"
@@ -88,16 +88,16 @@ export default function EventFilters({ categories, onFilter }: FiltersProps) {
           />
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2 lg:col-span-4">
           <button
             onClick={apply}
-            className="flex items-center gap-1.5 bg-pink-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-pink-700 transition-colors"
+            className="flex items-center justify-center gap-1.5 bg-pink-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-pink-700 transition-colors"
           >
             <Filter size={14} /> Apply
           </button>
           <button
             onClick={reset}
-            className="flex items-center gap-1.5 border border-gray-200 text-gray-600 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition-colors"
+            className="flex items-center justify-center gap-1.5 border border-gray-200 text-gray-600 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition-colors"
           >
             <X size={14} /> Reset
           </button>
