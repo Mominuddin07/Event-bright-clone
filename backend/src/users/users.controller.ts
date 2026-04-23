@@ -3,6 +3,7 @@ import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @ApiTags('users')
 @ApiBearerAuth()
@@ -17,8 +18,8 @@ export class UsersController {
   }
 
   @Patch('profile')
-  updateProfile(@CurrentUser() user: any, @Body() body: any) {
-    return this.usersService.update(user.id, body);
+  updateProfile(@CurrentUser() user: any, @Body() dto: UpdateUserDto) {
+    return this.usersService.update(user.id, dto);
   }
 
   @Get(':id')
