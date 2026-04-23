@@ -10,6 +10,7 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { AdminModule } from './admin/admin.module';
 import { CalendarModule } from './calendar/calendar.module';
 import { EmailModule } from './email/email.module';
+import { HealthModule } from './health/health.module';
 import { User } from './users/user.entity';
 import { Event } from './events/event.entity';
 import { Ticket } from './tickets/ticket.entity';
@@ -40,6 +41,7 @@ import { Notification } from './notifications/notification.entity';
     AdminModule,
     CalendarModule,
     EmailModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
