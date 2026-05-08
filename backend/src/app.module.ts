@@ -26,7 +26,7 @@ import { Notification } from './notifications/notification.entity';
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         url: config.get<string>('DATABASE_URL'),
-        ssl: { rejectUnauthorized: false },
+        ssl: config.get('NODE_ENV') === 'production' ? { rejectUnauthorized: false } : false,
         entities: [User, Event, Ticket, Category, Notification],
         synchronize: true,
         logging: false,
