@@ -167,19 +167,6 @@ A full-stack event management platform built with NestJS, React, TypeScript, and
 - **shreramsp** - Backend Developer (NestJS, TypeORM, PostgreSQL, AWS)
 - **Sankalp** - Backend Services (Notifications, Email, Calendar, AWS Deployment)
 
-## Sprint Progress
-
-### Sprint 4 (Mar 23 - Apr 5)
-- ✅ Week 1: Backend core (auth, users, events)
-- ✅ Week 2: Tickets module + Ticket purchase UI
-
-### Sprint 5 (Apr 6 - Apr 19)
-- 🔄 Week 1: Admin module + UI fixes + Categories module
-- 📋 Week 2: AWS setup begins
-
-### Sprint 6 (Apr 20 - May 3)
-- 📋 Week 1: API polish + AWS connection
-- 📋 Week 2: Final testing + documentation
 
 ## Deployment
 
