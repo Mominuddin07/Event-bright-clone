@@ -10,7 +10,9 @@ The following documents describe our team's Scrum process, sprint planning, burn
 
 - [Weekly Scrum Report](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/EventHub_Weekly_Scrum_Report.pdf)
 - [Scrum Backlog & Burndown Chart](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/Scrum%20Backlog%20%26%20Burndown%20Chart.pdf)
+- [Task Board](PASTE_GITHUB_FILE_URL_HERE)
 - [XP Core Values](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/XP_Core_Values.pdf)
+
 
 ## Features
 
