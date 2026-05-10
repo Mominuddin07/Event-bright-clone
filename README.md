@@ -4,6 +4,14 @@
 
 A full-stack event management platform built with NestJS, React, TypeScript, and PostgreSQL. Users can discover events, purchase tickets, and organizers can create and manage events.
 
+## Agile and Scrum Artifacts
+
+The following documents describe our team's Scrum process, sprint planning, burndown tracking, weekly progress updates, and XP core values followed throughout the project.
+
+- [Weekly Scrum Report](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/EventHub_Weekly_Scrum_Report.pdf)
+- [Scrum Backlog & Burndown Chart](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/Scrum%20Backlog%20%26%20Burndown%20Chart.pdf)
+- [XP Core Values](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/XP_Core_Values.pdf)
+
 ## Features
 
 ### For Attendees
