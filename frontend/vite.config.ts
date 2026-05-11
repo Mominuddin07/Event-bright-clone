@@ -7,12 +7,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-<<<<<<< HEAD
-        target: process.env.VITE_API_URL || 'http://backend:3000',
-=======
-        target: process.env.VITE_API_URL || 'http://localhost:3000',
->>>>>>> c87388e (configure project for aws deployment)
-        changeOrigin: true,
+        target: 'http://eventhub-alb-507594584.us-east-2.elb.amazonaws.com'
       },
     },
   },
