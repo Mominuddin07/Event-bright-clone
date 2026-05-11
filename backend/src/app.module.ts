@@ -26,7 +26,13 @@ import { Notification } from './notifications/notification.entity';
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         url: config.get<string>('DATABASE_URL'),
+<<<<<<< HEAD
         ssl: config.get('NODE_ENV') === 'production' ? { rejectUnauthorized: false } : false,
+=======
+        ssl: {
+          rejectUnauthorized: false,
+        },
+>>>>>>> c87388e (configure project for aws deployment)
         entities: [User, Event, Ticket, Category, Notification],
         synchronize: true,
         logging: false,
@@ -44,4 +50,8 @@ import { Notification } from './notifications/notification.entity';
     HealthModule,
   ],
 })
+<<<<<<< HEAD
 export class AppModule {}
+=======
+export class AppModule {}
+>>>>>>> c87388e (configure project for aws deployment)
