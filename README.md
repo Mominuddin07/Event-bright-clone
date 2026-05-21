@@ -13,6 +13,22 @@ The following documents describe our team's Scrum process, sprint planning, burn
 - [Task Board](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/EventHub%20Task%20Board.pdf)
 - [XP Core Values](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/XP_Core_Values.pdf)
 
+## Team
+
+**Team Name:** Algocrew
+
+### Team Members & Contributions
+
+| Member | Contributions |
+|--------|---------------|
+| **Mohammed Mominuddin** | React UI components and pages (home, events, attendee/organizer dashboards), Tailwind CSS responsive design, Leaflet interactive maps integration, Calendar page with ICS download, React Router navigation |
+| **Shreram Palanisamy** | NestJS REST API architecture, JWT authentication with role-based access control (Attendee/Organizer/Admin), TypeORM entities and database schema, ticket booking system with capacity enforcement, admin event approval/rejection workflow, Docker and Docker Compose configuration |
+| **Sankalp Wahane** | Notifications service, Email service, Calendar/ICS integration (backend), AWS EC2 deployment, RDS PostgreSQL setup, load balancer and auto-scaling configuration |
+
+### Project Resources
+
+- **Project Journal (Weekly Scrum Reports):** [EventHub Weekly Scrum Report](https://github.com/gopinathsjsu/team-project-algocrew/blob/main/docs/EventHub_Weekly_Scrum_Report.pdf)
+- **Scrum Backlog & Burndown Chart:** [Google Sheets](https://docs.google.com/spreadsheets/d/1-VcTvSMivvLKzZrT_9lE_-iNG4jPJcTyIlp6mt5sc1U/edit?usp=sharing)
 
 ## Features
 
